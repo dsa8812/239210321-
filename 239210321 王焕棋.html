@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暖心树洞 | 你的专属情绪角落</title>
+  <style>
+    /* 全局样式重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    /* 页面背景 */
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+
+    /* 容器 */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 头部 */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      color: #2d3748;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 16px;
+      color: #718096;
+    }
+
+    /* 表单区域 */
+    .form-section {
+      margin-bottom: 50px;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 30px;
+    }
+
+    .form-card h2 {
+      font-size: 20px;
+      color: #2d3748;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* 错误提示 */
+    .error-tip {
+      color: #e53e3e;
+      font-size: 14px;
+      margin-bottom: 16px;
+      min-height: 20px;
+    }
+
+    /* 表单组 */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      color: #4a5568;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #4299e1;
+      box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* 提交按钮 */
+    .submit-btn {
+      background: #4299e1;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background: #3182ce;
+    }
+
+    .submit-btn:disabled {
+      background: #a0aec0;
+      cursor: not-allowed;
+    }
+
+    /* 留言列表区域 */
+    .messages-section h2 {
+      font-size: 20px;
+      color: #2d3748;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 空提示 */
+    .empty-tip {
+      text-align: center;
+      color: #718096;
+      font-size: 16px;
+      padding: 40px 0;
+    }
+
+    /* 留言卡片 */
+    .message-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      transition: transform 0.2s ease;
+    }
+
+    .message-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .nickname {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .create-time {
+      font-size: 12px;
+      color: #a0aec0;
+    }
+
+    .message-content {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #4a5568;
+      margin-bottom: 16px;
+      white-space: pre-wrap; /* 保留换行 */
+      word-break: break-all; /* 自动换行 */
+    }
+
+    /* 点赞模块 */
+    .like-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .like-btn {
+      background: transparent;
+      border: none;
+      color: #9f7aea;
+      font-size: 20px;
+      cursor: pointer;
+      margin-right: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .like-btn:hover {
+      color: #805ad5;
+    }
+
+    .like-btn:disabled {
+      color: #cbd5e0;
+      cursor: not-allowed;
+    }
+
+    .like-count {
+      font-size: 14px;
+      color: #718096;
+    }
+
+    /* 响应式适配（移动端） */
+    @media (max-width: 600px) {
+      .form-card {
+        padding: 20px;
+      }
+      .header h1 {
+        font-size: 28px;
+      }
+      .message-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 页面标题 -->
+    <header class="header">
+      <h1>🌿 暖心树洞</h1>
+      <p>把想说的话留在这里，无人知晓，自在表达</p>
+    </header>
+
+    <!-- 留言提交表单 -->
+    <section class="form-section">
+      <div class="form-card">
+        <h2>写下你的心声</h2>
+        <div id="error-tip" class="error-tip"></div>
+        <div class="form-group">
+          <label for="nickname">你的昵称</label>
+          <input type="text" id="nickname" placeholder="取一个喜欢的名字（必填）">
+        </div>
+        <div class="form-group">
+          <label for="content">留言内容</label>
+          <textarea id="content" rows="5" placeholder="想说的话都可以写在这里～（必填）"></textarea>
+        </div>
+        <button id="submit-btn" class="submit-btn">提交留言</button>
+      </div>
+    </section>
+
+    <!-- 留言列表 -->
+    <section class="messages-section">
+      <h2>树洞回音</h2>
+      <div id="messages-list" class="messages-list">
+        <!-- 留言卡片由JS动态渲染 -->
+        <div class="empty-tip">暂无留言，快来成为第一个倾诉的人吧～</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // DOM元素获取
+    const nicknameInput = document.getElementById('nickname');
+    const contentInput = document.getElementById('content');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorTip = document.getElementById('error-tip');
+    const messagesList = document.getElementById('messages-list');
+
+    // 页面加载时获取所有留言（从localStorage读取）
+    window.onload = () => {
+      fetchMessages();
+    };
+
+    // 1. 从localStorage获取所有留言并渲染
+    function fetchMessages() {
+      // 读取本地存储的留言数据，若无则初始化空数组
+      const messages = JSON.parse(localStorage.getItem('treehole_messages')) || [];
+      if (messages.length > 0) {
+        // 清空空提示，渲染留言列表
+        messagesList.innerHTML = '';
+        // 按创建时间倒序排列
+        messages.sort((a, b) => new Date(b.create_time) - new Date(a.create_time));
+        messages.forEach(message => {
+          renderMessageCard(message);
+        });
+      } else {
+        // 显示空提示
+        messagesList.innerHTML = '<div class="empty-tip">暂无留言，快来成为第一个倾诉的人吧～</div>';
+      }
+    }
+
+    // 2. 渲染单条留言卡片
+    function renderMessageCard(message) {
+      const card = document.createElement('div');
+      card.className = 'message-card';
+      card.dataset.id = message.id;
+
+      // 格式化时间（YYYY-MM-DD HH:MM）
+      const createTime = new Date(message.create_time);
+      const formattedTime = `${createTime.getFullYear()}-${String(createTime.getMonth() + 1).padStart(2, '0')}-${String(createTime.getDate()).padStart(2, '0')} ${String(createTime.getHours()).padStart(2, '0')}:${String(createTime.getMinutes()).padStart(2, '0')}`;
+
+      card.innerHTML = `
+        <div class="message-header">
+          <span class="nickname">${escapeHtml(message.nickname)}</span>
+          <span class="create-time">${formattedTime}</span>
+        </div>
+        <div class="message-content">${escapeHtml(message.content)}</div>
+        <div class="like-container">
+          <button class="like-btn" data-message-id="${message.id}">👍</button>
+          <span class="like-count">${message.like_count || 0}</span>
+        </div>
+      `;
+
+      // 添加点赞事件监听
+      card.querySelector('.like-btn').addEventListener('click', handleLike);
+
+      messagesList.appendChild(card);
+    }
+
+    // 3. 提交留言处理（存储到localStorage）
+    submitBtn.addEventListener('click', () => {
+      // 前端输入校验
+      const nickname = nicknameInput.value.trim();
+      const content = contentInput.value.trim();
+
+      // 清空之前的错误提示
+      errorTip.textContent = '';
+
+      // 校验规则
+      if (!nickname) {
+        errorTip.textContent = '请输入你的昵称～';
+        return;
+      }
+      if (!content) {
+        errorTip.textContent = '留言内容不能为空哦～';
+        return;
+      }
+
+      // 禁用提交按钮，防止重复提交
+      submitBtn.disabled = true;
+      submitBtn.textContent = '提交中...';
+
+      try {
+        // 构造留言数据
+        const newMessage = {
+          id: Date.now(), // 用时间戳作为唯一ID
+          nickname: nickname,
+          content: content,
+          create_time: new Date().toISOString(),
+          like_count: 0
+        };
+
+        // 读取现有留言，添加新留言，重新存储
+        const messages = JSON.parse(localStorage.getItem('treehole_messages')) || [];
+        messages.push(newMessage);
+        localStorage.setItem('treehole_messages', JSON.stringify(messages));
+
+        // 提交成功：清空输入框，刷新留言列表
+        nicknameInput.value = '';
+        contentInput.value = '';
+        errorTip.textContent = '';
+        errorTip.style.color = '#48bb78';
+        errorTip.textContent = '留言提交成功啦～';
+        // 3秒后清空成功提示
+        setTimeout(() => {
+          errorTip.textContent = '';
+          errorTip.style.color = '#e53e3e';
+        }, 3000);
+        // 重新渲染留言列表
+        fetchMessages();
+      } catch (error) {
+        console.error('提交留言失败：', error);
+        errorTip.textContent = '提交失败，请重试～';
+      } finally {
+        // 恢复提交按钮
+        submitBtn.disabled = false;
+        submitBtn.textContent = '提交留言';
+      }
+    });
+
+    // 4. 点赞功能处理（更新localStorage）
+    function handleLike(e) {
+      const btn = e.target;
+      const messageId = Number(btn.dataset.messageId);
+      const likeCountEl = btn.nextElementSibling;
+
+      // 禁用点赞按钮，防止重复点击
+      btn.disabled = true;
+
+      try {
+        // 读取所有留言，找到对应ID的留言并更新点赞数
+        const messages = JSON.parse(localStorage.getItem('treehole_messages')) || [];
+        const targetMessage = messages.find(item => item.id === messageId);
+        if (targetMessage) {
+          targetMessage.like_count = (targetMessage.like_count || 0) + 1;
+          // 重新存储更新后的数据
+          localStorage.setItem('treehole_messages', JSON.stringify(messages));
+          // 更新页面点赞数
+          likeCountEl.textContent = targetMessage.like_count;
+        } else {
+          alert('点赞失败，留言不存在～');
+        }
+      } catch (error) {
+        console.error('点赞失败：', error);
+        alert('网络异常，点赞失败～');
+      } finally {
+        // 1秒后恢复点赞按钮（防止短时间重复点击）
+        setTimeout(() => {
+          btn.disabled = false;
+        }, 1000);
+      }
+    }
+
+    // 辅助函数：HTML转义（防止XSS攻击）
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
